@@ -1,0 +1,15 @@
+npm install -g wrangler
+
+wrangler login
+
+wrangler d1 create email-db
+
+wrangler d1 execute email-db --file=./schema.sql --remote
+
+npm create cloudflare@latest receive-mail-worker
+
+cd receive-mail-worker
+
+wrangler deploy
+
+wrangler d1 execute email-db --command="SELECT * FROM emails" --remote
